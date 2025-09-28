@@ -1,0 +1,17 @@
+*
+!*.*
+!*/
+
+*.so
+*.o
+*.swp
+*~
+*.orig
+*.rej
+*bck*
+original/
+patched/
+result
+
+!Makefile
+!LICENSE
