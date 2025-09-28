@@ -13,16 +13,8 @@ diff --git a/config.def.h b/config.def.h
 index 6288856..bfc1ba0 100644
 --- a/config.def.h
 +++ b/config.def.h
-@@ -3,11 +3,21 @@ static const char *user  = "nobody";
- static const char *group = "nogroup";
- 
- static const char *colorname[NUMCOLS] = {
--	[INIT] =   "black",     /* after initialization */
--	[INPUT] =  "#005577",   /* during input */
-+	[INIT] = "black",       /* after initialization */
-+	[INPUT] = "#005577",    /* during input */
+@@ -1,5 +1,14 @@ static const char *colorname[NUMCOLS] = {
  	[FAILED] = "#CC3333",   /* wrong password */
- 	[CAPS] = "red",         /* CapsLock on */
  };
  
 +/*
@@ -32,7 +24,6 @@ index 6288856..bfc1ba0 100644
 +		{ "color0",       STRING,  &colorname[INIT] },
 +		{ "color4",       STRING,  &colorname[INPUT] },
 +		{ "color1",       STRING,  &colorname[FAILED] },
-+		{ "color3",       STRING,  &colorname[CAPS] },
 +};
 +
  /* treat a cleared input like a wrong password (color) */
@@ -50,13 +41,13 @@ index 5f4fb7a..2395547 100644
  #include <pwd.h>
  #include <stdarg.h>
 @@ -19,6 +20,7 @@
+ #include <X11/keysym.h>
  #include <X11/Xlib.h>
  #include <X11/Xutil.h>
- #include <X11/XKBlib.h>
 +#include <X11/Xresource.h>
- 
- #include "arg.h"
- #include "util.h"
+ #include <X11/XF86keysym.h>
+ #include <X11/Xft/Xft.h>
+ #include <Imlib2.h>
 @@ -46,6 +48,19 @@ struct xrandr {
  	int errbase;
  };
@@ -141,9 +132,9 @@ index 5f4fb7a..2395547 100644
  
 +	config_init(dpy);
 +
- 	/* check for Xrandr support */
- 	rr.active = XRRQueryExtension(dpy, &rr.evbase, &rr.errbase);
- 
+	/*Create screenshot Image*/
+	Screen *scr = ScreenOfDisplay(dpy, DefaultScreen(dpy));
+	image = imlib_create_image(scr->width,scr->height);
 diff --git a/util.h b/util.h
 index 6f748b8..148dbc1 100644
 --- a/util.h

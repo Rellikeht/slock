@@ -39,11 +39,13 @@
 
         buildInputs = with pkgs; [
           # {{{
+          # xorg.libX11
           xorg.libXrandr
           xorg.libXext
           libxcrypt
-          # xorg.libX11
-          # xorg.libXft
+          xorg.libXft
+          xorg.libXinerama
+          imlib2
         ]; # }}}
 
         buildPhase =
