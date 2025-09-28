@@ -19,6 +19,7 @@ for patch in \
     slock-foreground-and-background-20210611-35633d4.diff \
     slock-mediakeys-1.4.diff \
     slock-xresources-20191126-53e56c7.diff \
+    slock-capscolor-20220921-35633d4.diff \
 
 do
     echo "Applying $patch"

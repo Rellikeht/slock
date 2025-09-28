@@ -13,8 +13,8 @@ diff --git a/config.def.h b/config.def.h
 index 6288856..bfc1ba0 100644
 --- a/config.def.h
 +++ b/config.def.h
-@@ -1,5 +1,14 @@ static const char *colorname[NUMCOLS] = {
- 	[FAILED] = "#CC3333",   /* wrong password */
+@@ -1,5 +1,15 @@ static const char *colorname[NUMCOLS] = {
+ 	[CAPS] = "red",         /* CapsLock on */
  };
  
 +/*
@@ -24,6 +24,7 @@ index 6288856..bfc1ba0 100644
 +		{ "color0",       STRING,  &colorname[INIT] },
 +		{ "color4",       STRING,  &colorname[INPUT] },
 +		{ "color1",       STRING,  &colorname[FAILED] },
++		{ "color3",       STRING,  &colorname[CAPS] },
 +};
 +
  /* treat a cleared input like a wrong password (color) */
