@@ -15,10 +15,11 @@ cd "$PATCHED"
 
 for patch in \
     slock-user-1.5.diff \
+    slock-quickcancel-1.4.diff \
 
-    # slock-foreground-and-background-20210611-35633d4.diff \
+    #slock-foreground-and-background-20210611-35633d4.diff \
+
     # slock-mediakeys-1.4.diff \
-    # slock-quickcancel-1.4.diff \
     # slock-xresources-20191126-53e56c7.diff \
 
 do
@@ -26,4 +27,4 @@ do
     patch -p1 <"$PATCH_DIR/$patch"
 done
 
-cp "$SCRIPT_DIR/config.h" "$PATCHED"
+# cp "$SCRIPT_DIR/config.h" "$PATCHED"

@@ -1,5 +1,5 @@
 {
-  description = "Rellikeht's build of suckless dmenu";
+  description = "Rellikeht's build of suckless slock";
 
   inputs = {
     # {{{
@@ -25,7 +25,7 @@
     (system: let
       # {{{
       pkgs = nixpkgs.legacyPackages.${system};
-      name = "dmenu";
+      name = "slock";
       src = self;
       # }}}
     in {
@@ -39,9 +39,11 @@
 
         buildInputs = with pkgs; [
           # {{{
-          xorg.libX11
-          xorg.libXft
-          xorg.libXinerama
+          xorg.libXrandr
+          xorg.libXext
+          libxcrypt
+          # xorg.libX11
+          # xorg.libXft
         ]; # }}}
 
         buildPhase =
@@ -64,12 +66,12 @@
 
         meta = with pkgs.lib; {
           # {{{
-          homepage = "https://tools.suckless.org/dmenu";
-          description = "Suckless dmenu, Rellikeht's build";
+          homepage = "https://tools.suckless.org/slock";
+          description = "Suckless slock, Rellikeht's build";
           license = licenses.mit;
-          mainProgram = "dmenu";
+          mainProgram = "slock";
           maintainers = ["Rellikeht"];
-          platforms = platforms.linux;
+          platforms = platforms.unix;
         }; # }}}
       };
     });
