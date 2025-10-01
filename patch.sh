@@ -20,10 +20,12 @@ for patch in \
     slock-mediakeys-1.4.diff \
     slock-xresources-20191126-53e56c7.diff \
     slock-capscolor-20220921-35633d4.diff \
+    slock-pam_auth-20190207-35633d4.diff \
 
 do
     echo "Applying $patch"
     patch -p1 <"$PATCH_DIR/$patch"
 done
 
-# cp "$SCRIPT_DIR/config.h" "$PATCHED"
+[ -e "$SCRIPT_DIR/config.mk" ] && cp "$SCRIPT_DIR/config.mk" "$PATCHED"
+[ -e "$SCRIPT_DIR/config.h" ] && cp "$SCRIPT_DIR/config.h" "$PATCHED"

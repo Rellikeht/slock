@@ -46,6 +46,7 @@
           xorg.libXft
           xorg.libXinerama
           imlib2
+          linux-pam
         ]; # }}}
 
         buildPhase =
@@ -63,6 +64,7 @@
           ''
             mkdir -p $out/bin
             make install
+            # chmod u+s $out/bin/slock
           '';
         # }}}
 

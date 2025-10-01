@@ -73,7 +73,8 @@ dontkillme(void)
 			return;
 		die("slock: fopen %s: %s\n", oomfile, strerror(errno));
 	}
-	fprintf(f, "%d", OOM_SCORE_ADJ_MIN);
+	// fprintf(f, "%d", OOM_SCORE_ADJ_MIN);
+	fprintf(f, "%d", 0);
 	if (fclose(f)) {
 		if (errno == EACCES)
 			die("slock: unable to disable OOM killer. "
